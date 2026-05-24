@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricordi in Gioco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Style/style.css" />
+  <link rel="stylesheet" href="Style/index.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <main class="hero">
+
+    <div class="hero__deco" aria-hidden="true">
+      <div class="deco-ring deco-ring--1"></div>
+      <div class="deco-ring deco-ring--2"></div>
+      <div class="deco-frame"></div>
+    </div>
+
+    <div class="hero__content">
+
+      <p class="hero__eyebrow">Un gioco di memoria</p>
+
+      <h1 class="hero__title">
+        Ricordi<br />
+        <em>in gioco</em>
+      </h1>
+
+      <p class="hero__description">
+        Ogni foto racconta una storia.<br />
+        Riesci ad abbinare ogni immagine alla sua frase?
+      </p>
+
+      <div class="hero__cta">
+        <button class="btn-start" id="btnStart" aria-label="Inizia il gioco">
+          <span class="btn-start__text">Inizia</span>
+          <span class="btn-start__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <p class="hero__hint" id="hintText"></p>
+
+    </div>
+
+    <div class="hero__polaroids" aria-hidden="true">
+      <div class="polaroid polaroid--1">
+        <div class="polaroid__photo"></div>
+        <div class="polaroid__caption">Barcellona, 2022</div>
+      </div>
+      <div class="polaroid polaroid--2">
+        <div class="polaroid__photo"></div>
+        <div class="polaroid__caption">Al tramonto</div>
+      </div>
+      <div class="polaroid polaroid--3">
+        <div class="polaroid__photo"></div>
+        <div class="polaroid__caption">Un momento speciale</div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="Scripts/script.js"></script>
+  <script src="Scripts/index.js"></script>
+</body>
+</html>
+
+
+
+<!-- 
+Foto da prendere
+Sardagna        - 6689
+Tendata         - 9821
+Tendata         - 9836
+Val Agola       - 2109
+Val Agola       - 2054
+Val Agola(ELi)  - 1190
+Bailoni         - 6784
+Molveno         - 9811
+Bologna         - 6752
+Bologna         - 6755
+Barcellona      - 0082
+Barcellona      - 0200
+Barcellona      - 0371
+Liguria         - 7380
+Liguria         - 7419 --->

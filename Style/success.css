@@ -1,0 +1,206 @@
+/* =====================
+   success.css
+   ===================== */
+
+/* ── Canvas coriandoli (fixed, dietro tutto) ── */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Layout pagina ── */
+.success-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-xl);
+  padding: var(--sp-xl);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Foto con effetto polaroid grande ── */
+.success-photo {
+  position: relative;
+  opacity: 0;
+  transform: scale(0.88) rotate(-2deg);
+  animation: photoReveal 0.7s var(--ease-spring) 0.2s forwards;
+}
+
+@keyframes photoReveal {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-1.5deg);
+  }
+}
+
+.success-photo__frame {
+  background: #fff;
+  padding: 14px 14px 52px;
+  border-radius: 3px;
+  box-shadow:
+    0 24px 64px rgba(26, 24, 20, 0.18),
+    0 4px 16px rgba(26, 24, 20, 0.1),
+    0 1px 4px rgba(26, 24, 20, 0.06);
+  position: relative;
+}
+
+.success-photo__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 3px;
+}
+
+.success-photo__img {
+  display: block;
+  width: min(320px, 72vw);
+  height: min(320px, 72vw);
+  object-fit: cover;
+  border-radius: 1px;
+  background: var(--clr-surface);
+}
+
+/* Nastro adesivo */
+.success-photo__tape {
+  position: absolute;
+  width: 60px;
+  height: 22px;
+  background: rgba(255, 220, 120, 0.7);
+  border-radius: 2px;
+  top: -10px;
+  box-shadow: 0 1px 4px rgba(26,24,20,0.1);
+  backdrop-filter: blur(2px);
+}
+
+.success-photo__tape::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.35) 0px,
+    rgba(255,255,255,0.35) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  border-radius: 1px;
+}
+
+.success-photo__tape--left  { left: 30px;  transform: rotate(-8deg); }
+.success-photo__tape--right { right: 30px; transform: rotate(6deg); }
+
+/* ── Testo ── */
+.success-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-sm);
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease-out) 0.55s forwards;
+}
+
+.success-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+}
+
+.success-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--clr-ink);
+  max-width: 22ch;
+}
+
+.success-sub {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--clr-ink-soft);
+  line-height: 1.6;
+}
+
+/* ── Azioni ── */
+.success-actions {
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease-out) 0.75s forwards;
+}
+
+.btn-play-again {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: 14px 32px;
+  background: var(--clr-ink);
+  color: var(--clr-bg);
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-out);
+}
+
+.btn-play-again::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--clr-accent-2);
+  transform: translateX(-101%);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.btn-play-again:hover::before { transform: translateX(0); }
+.btn-play-again:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(26, 24, 20, 0.2);
+}
+
+.btn-play-again span,
+.btn-play-again svg {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-play-again svg {
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.btn-play-again:hover svg {
+  transform: rotate(-45deg);
+}
+
+/* ── Animazioni (riutilizzo da style.css) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .success-page { gap: var(--sp-lg); }
+
+  .success-photo__frame {
+    padding: 10px 10px 42px;
+  }
+
+  .success-photo__tape--left  { left: 20px; }
+  .success-photo__tape--right { right: 20px; }
+}
