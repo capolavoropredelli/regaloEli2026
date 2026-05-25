@@ -246,6 +246,25 @@
   position: relative;
 }
 
+#polaroid__photo--1 {
+  background-image: url(../Asset/images/polaroid1.jpeg) !important;
+  background-position: center;
+  background-size: cover;
+}
+
+#polaroid__photo--2 {
+  background-image: url(../Asset/images/polaroid2.jpeg) !important;
+  background-position: center;
+  background-size: cover;
+}
+
+#polaroid__photo--3 {
+  background-image: url(../Asset/images/polaroid3.jpeg) !important;
+  background-position: center;
+  background-size: cover;
+}
+
+
 .polaroid__photo::after {
   content: '';
   position: absolute;

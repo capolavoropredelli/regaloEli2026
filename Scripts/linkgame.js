@@ -213,7 +213,7 @@
   /* ── Fine gioco ── */
   function goToSuccess() {
     // successImage e successTitle già salvati in localStorage all'init
-    window.location.href = SUCCESS_PAGE;
+    window.location.href = "../" + SUCCESS_PAGE;
   }
 
 })();
