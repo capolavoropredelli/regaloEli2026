@@ -15,6 +15,7 @@
 /* ── Layout pagina ── */
 .success-page {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -119,7 +120,7 @@
 
 .success-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -156,6 +157,8 @@
   position: relative;
   overflow: hidden;
   transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .btn-play-again::before {
@@ -167,10 +170,19 @@
   transition: transform 0.35s var(--ease-out);
 }
 
-.btn-play-again:hover::before { transform: translateX(0); }
-.btn-play-again:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(26, 24, 20, 0.2);
+@media (hover: hover) {
+  .btn-play-again:hover::before { transform: translateX(0); }
+  .btn-play-again:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(26, 24, 20, 0.2);
+  }
+  .btn-play-again:hover svg {
+    transform: rotate(-45deg);
+  }
+}
+
+.btn-play-again:active {
+  transform: scale(0.97);
 }
 
 .btn-play-again span,
@@ -183,24 +195,52 @@
   transition: transform 0.3s var(--ease-spring);
 }
 
-.btn-play-again:hover svg {
-  transform: rotate(-45deg);
-}
-
-/* ── Animazioni (riutilizzo da style.css) ── */
+/* ── Animazioni ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Responsive ── */
+/* ── Responsive mobile ── */
 @media (max-width: 480px) {
-  .success-page { gap: var(--sp-lg); }
+  .success-page {
+    gap: var(--sp-lg);
+    padding: var(--sp-lg) var(--sp-md);
+    /* Evita che i coriandoli e la foto escano dallo schermo su mobile */
+    justify-content: center;
+  }
 
   .success-photo__frame {
     padding: 10px 10px 42px;
   }
 
+  .success-photo__tape {
+    width: 48px;
+    height: 18px;
+  }
+
   .success-photo__tape--left  { left: 20px; }
   .success-photo__tape--right { right: 20px; }
+
+  .success-sub {
+    font-size: 0.9rem;
+    padding: 0 var(--sp-md);
+  }
+
+  .btn-play-again {
+    padding: 13px 26px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ── Mobile molto piccolo ── */
+@media (max-width: 360px) {
+  .success-page {
+    gap: var(--sp-md);
+  }
+
+  .success-photo__img {
+    width: min(260px, 80vw);
+    height: min(260px, 80vw);
+  }
 }

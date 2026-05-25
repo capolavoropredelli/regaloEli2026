@@ -79,7 +79,7 @@
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -247,23 +247,22 @@
 }
 
 #polaroid__photo--1 {
-  background-image: url(../Asset/images/polaroid1.jpeg) !important;
+  background-image: url(../Asset/images/polaroid1.jpeg);
   background-position: center;
   background-size: cover;
 }
 
 #polaroid__photo--2 {
-  background-image: url(../Asset/images/polaroid2.jpeg) !important;
+  background-image: url(../Asset/images/polaroid2.jpeg);
   background-position: center;
   background-size: cover;
 }
 
 #polaroid__photo--3 {
-  background-image: url(../Asset/images/polaroid3.jpeg) !important;
+  background-image: url(../Asset/images/polaroid3.jpeg);
   background-position: center;
   background-size: cover;
 }
-
 
 .polaroid__photo::after {
   content: '';
@@ -273,9 +272,9 @@
 }
 
 /* Toni di grigio diversi per ogni polaroid */
-.polaroid--1 .polaroid__photo { background: #D4C9B8; }
-.polaroid--2 .polaroid__photo { background: #C2BAA8; }
-.polaroid--3 .polaroid__photo { background: #BFBAA8; }
+.polaroid--1 .polaroid__photo { background-color: #D4C9B8; }
+.polaroid--2 .polaroid__photo { background-color: #C2BAA8; }
+.polaroid--3 .polaroid__photo { background-color: #BFBAA8; }
 
 .polaroid__caption {
   margin-top: 10px;
@@ -303,20 +302,25 @@
   to   { opacity: 1; }
 }
 
-/* Responsive */
+/* ── Responsive tablet ── */
 @media (max-width: 768px) {
   .hero {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
     text-align: center;
     padding: var(--sp-lg);
-    padding-top: var(--sp-2xl);
-    gap: var(--sp-xl);
+    padding-top: var(--sp-xl);
+    gap: var(--sp-lg);
+    min-height: 100svh; /* usa svh per evitare l'overlap della barra browser */
   }
 
   .hero__description {
     max-width: 100%;
     margin: 0 auto;
+  }
+
+  .hero__description br {
+    display: none; /* evita spezzature strane su schermi stretti */
   }
 
   .hero__cta {
@@ -325,8 +329,10 @@
   }
 
   .hero__polaroids {
-    height: 260px;
+    height: 280px;
     order: -1;
+    width: 100%;
+    margin-bottom: var(--sp-lg);
   }
 
   .polaroid {
@@ -338,10 +344,42 @@
     height: 136px;
   }
 
-  .polaroid--1 { top: 20px; left: 20px; }
-  .polaroid--2 { top: 60px; left: 110px; }
-  .polaroid--3 { top: 120px; left: 40px; }
+  /* Centra le polaroid nel contenitore */
+  .polaroid--1 { top: 20px; left: calc(50% - 170px); }
+  .polaroid--2 { top: 60px; left: calc(50% - 10px);  }
+  .polaroid--3 { top: 130px; left: calc(50% - 110px); }
 
   .deco-ring--1 { width: 350px; height: 350px; }
   .deco-ring--2 { width: 250px; height: 250px; }
+}
+
+/* ── Responsive mobile piccolo ── */
+@media (max-width: 400px) {
+  .hero {
+    padding: var(--sp-md);
+    padding-top: var(--sp-lg);
+    gap: var(--sp-md);
+  }
+
+  .hero__polaroids {
+    height: 240px;
+    margin-bottom: var(--sp-md);
+  }
+
+  .polaroid {
+    width: 130px;
+  }
+
+  .polaroid__photo {
+    width: 106px;
+    height: 106px;
+  }
+
+  .polaroid--1 { top: 16px; left: calc(50% - 140px); }
+  .polaroid--2 { top: 50px; left: calc(50% - 5px);   }
+  .polaroid--3 { top: 110px; left: calc(50% - 90px); }
+
+  .hero__content {
+    gap: var(--sp-md);
+  }
 }
